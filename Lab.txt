@@ -1,0 +1,32 @@
+import React, { useState, useEffect } from 'react';
+
+const StudentInfo = ({ name, course, email }) => {
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const containerStyle = {
+    display: 'flex',
+    flexDirection: isMobile ? 'column' : 'row',
+    gap: '16px',
+    padding: '16px',
+    border: '1px solid #ccc',
+    fontFamily: 'sans-serif',
+    margin: '16px'
+  };
+
+  return (
+    <div style={containerStyle}>
+      <div><strong>Name:</strong> {name}</div>
+      <div><strong>Course:</strong> {course}</div>
+      <div><strong>Email:</strong> {email}</div>
+    </div>
+  );
+};
+
+export default StudentInfo;
+<StudentInfo name="John Doe" course="Web Dev" email="john@example.com" />
